@@ -5,6 +5,8 @@ namespace Loom73\Weave\Services;
 use JsonException;
 use RuntimeException;
 use Throwable;
+use DateTimeImmutable;
+use DateTimeZone;
 use Loom73\Woodframe\Config;
 use Loom73\Woodframe\Logger;
 
@@ -80,9 +82,20 @@ class WeatherCache
             return false;
         endif;
 
-        $age = time() - $fetchedAt;
+        $timezone = new DateTimeZone('Europe/Rome');
+        $now = new DateTimeImmutable('now', $timezone);
 
-        return $age >= 0 && $age < $this->ttl;
+        $age = $now->getTimestamp() - $fetchedAt;
+
+        if ($age < 0 || $age >= $this->ttl):
+            return false;
+        endif;
+
+        $fetchedDate = (
+        new DateTimeImmutable('@' . $fetchedAt)
+        )->setTimezone($timezone);
+
+        return $fetchedDate->format('Y-m-d') === $now->format('Y-m-d');
     }
 
     /**
