@@ -113,7 +113,7 @@ export class RoomsDisplay {
         const min = Math.ceil(readSize('--room-title-min', 20));
         const max = Math.max(
             min,
-            Math.floor(readSize('--room-title-max', 80))
+            Math.floor(readSize('--room-title-max', 72)) // Was 80
         );
 
         const setSize = size => {

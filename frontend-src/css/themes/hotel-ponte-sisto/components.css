@@ -790,7 +790,7 @@
 
     main.rooms-display {
         --room-title-min: 20px;
-        --room-title-max: 64px;
+        --room-title-max: 56px;
         --room-title-line-height: 1.15;
         --room-card-gap: 24px;
         --room-event-gap: 8px;
@@ -948,6 +948,7 @@
         text-wrap: wrap;
         flex-shrink: 0;
         font-weight: 500;
+        font-size: 56px;
     }
 
     /* Data, orari e descrizione conservano la propria altezza. */
@@ -959,6 +960,6 @@
         margin: 0;
         padding: 0;
         text-align: center;
-        font-size: 24px;
+        font-size: 28px;
     }
 }
